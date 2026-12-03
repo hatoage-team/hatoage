@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import FadeIn from '@/components/FadeIn';
+import PageHead from '@/components/PageHead';
+import { ArrowRight } from '@/components/Icons';
 import { fetchNewsList } from '@/lib/api';
 
 export const revalidate = 60;
@@ -12,32 +15,29 @@ export default async function NewsPage() {
   const news = await fetchNewsList();
 
   return (
-    <main className="news-main">
-      <section className="news-hero">
-        <p className="news-tag">HATOAGE BLOG</p>
-        <h1>ニュース</h1>
-        <p className="news-subtitle">はとあげマートの最新情報・お知らせをお届けします。</p>
-      </section>
+    <main className="container page">
+      <PageHead eyebrow="NEWS" title="ニュース" lead="はとあげマートの最新情報・お知らせをお届けします。" />
 
       {news.length === 0 ? (
-        <p className="news-empty">現在、お知らせはありません。</p>
+        <p className="empty">現在、お知らせはありません。</p>
       ) : (
-        <section className="news-list">
+        <div className="news-list">
           {news.map((item) => {
             const id = String(item.uuid ?? item.id ?? `${item.date}-${item.title}`);
             return (
-              <article key={id} className="news-post">
-                <Link className="news-link" href={`/news/${encodeURIComponent(id)}`}>
-                  <header className="news-post-header">
-                    <time dateTime={item.date} className="news-date">{item.date}</time>
+              <FadeIn key={id}>
+                <Link className="news-item" href={`/news/${encodeURIComponent(id)}`}>
+                  <time dateTime={item.date} className="news-date">{item.date}</time>
+                  <div>
                     <h2>{item.title}</h2>
-                  </header>
-                  <p className="news-body">{item.body}</p>
+                    <p className="news-excerpt">{item.body}</p>
+                  </div>
+                  <span className="arrow"><ArrowRight /></span>
                 </Link>
-              </article>
+              </FadeIn>
             );
           })}
-        </section>
+        </div>
       )}
     </main>
   );

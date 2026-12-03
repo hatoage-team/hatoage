@@ -96,3 +96,8 @@ export function getProductImageSrc(image: string): string {
   if (/^https?:\/\//i.test(image)) return image;
   return `/assets/${encodeURIComponent(image)}`;
 }
+
+export function formatPrice(price: number | string): string {
+  const value = Number(price);
+  return Number.isFinite(value) ? value.toLocaleString('ja-JP') : String(price);
+}

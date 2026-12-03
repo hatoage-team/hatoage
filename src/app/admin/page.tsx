@@ -1,4 +1,5 @@
 import AdminProductList from '@/components/AdminProductList';
+import PageHead from '@/components/PageHead';
 import { fetchProducts } from '@/lib/api';
 
 export const dynamic = 'force-dynamic';
@@ -19,31 +20,34 @@ export default async function AdminPage({
   ]);
 
   return (
-    <main className="admin-page">
-      <h1>管理画面</h1>
-      {status && <p className="admin-status" role="status">{status}</p>}
+    <main className="container page admin">
+      <PageHead eyebrow="ADMIN" title="管理画面" />
+      {status && <p className="msg-ok" role="status">{status}</p>}
 
-      <h2>商品追加</h2>
-      <form method="POST" action="/api/admin/products" className="admin-form">
-        <input name="slug" placeholder="slug" required />
-        <input name="name" placeholder="商品名" required />
-        <input name="amount" placeholder="量" required />
-        <input name="price" type="number" min="0" step="1" placeholder="価格" required />
-        <input name="image" placeholder="画像ファイル名" required />
-        <button type="submit" className="btn">追加</button>
-      </form>
+      <div className="admin-grid">
+        <section className="panel">
+          <h2>商品追加</h2>
+          <form method="POST" action="/api/admin/products" className="form">
+            <label className="field">slug<input name="slug" placeholder="hatoage_small" required /></label>
+            <label className="field">商品名<input name="name" placeholder="はとあげ小" required /></label>
+            <label className="field">量<input name="amount" placeholder="60g" required /></label>
+            <label className="field">価格<input name="price" type="number" min="0" step="1" placeholder="81" required /></label>
+            <label className="field">画像ファイル名<input name="image" placeholder="hatoage_small.png" required /></label>
+            <button type="submit" className="btn">追加する</button>
+          </form>
+        </section>
 
-      <hr />
+        <section className="panel">
+          <h2>ニュース追加</h2>
+          <form method="POST" action="/api/admin/news" className="form">
+            <label className="field">日付<input name="date" type="date" required /></label>
+            <label className="field">タイトル<input name="title" placeholder="ニュースタイトル" required /></label>
+            <label className="field">本文<textarea name="body" placeholder="本文" rows={6} required /></label>
+            <button type="submit" className="btn">追加する</button>
+          </form>
+        </section>
+      </div>
 
-      <h2>ニュース追加</h2>
-      <form method="POST" action="/api/admin/news" className="admin-form">
-        <input name="date" type="date" required />
-        <input name="title" placeholder="ニュースタイトル" required />
-        <textarea name="body" placeholder="本文" rows={6} required />
-        <button type="submit" className="btn">追加</button>
-      </form>
-
-      <hr />
       <AdminProductList products={products} />
     </main>
   );

@@ -1,6 +1,9 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { CheckIcon, MailIcon } from '@/components/Icons';
+
+const stepLabels = ['メール入力', '認証コード', '完了'];
 
 export default function MailRegistration() {
   const [email, setEmail] = useState('');
@@ -44,25 +47,53 @@ export default function MailRegistration() {
     } finally { setBusy(false); }
   }
 
+  const current = step === 'email' ? 0 : step === 'otp' ? 1 : 2;
+
   return (
-    <section className="mail-box">
-      <h1>📮 はとあげメール登録</h1>
-      {step === 'email' && (
-        <form onSubmit={sendOtp} className="mail-form">
-          <p>メールアドレスを入力してください。</p>
-          <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="example@gmail.com" />
-          <button type="submit" className="btn" disabled={busy}>{busy ? '送信中…' : '認証コードを送信'}</button>
-        </form>
-      )}
-      {step === 'otp' && (
-        <form onSubmit={verifyOtp} className="mail-form">
-          <p>{email} に届いた6桁の認証コードを入力してください。</p>
-          <input inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="123456" />
-          <button type="submit" className="btn" disabled={busy}>{busy ? '確認中…' : '確認'}</button>
-        </form>
-      )}
-      {step === 'done' && <p role="status">{status}</p>}
-      {step !== 'done' && status && <p role="alert" className="mail-error">{status}</p>}
-    </section>
+    <div className="mail-wrap">
+      <header className="page-head">
+        <span className="eyebrow">MAIL MAGAZINE</span>
+        <h1>はとあげメール登録</h1>
+        <p className="lead" style={{ marginInline: 'auto' }}>毎日10時に「今日のはとあげ」をお届けします。</p>
+      </header>
+
+      <ol className="steps" aria-label="登録の進行状況">
+        {stepLabels.map((label, index) => (
+          <li key={label} className={index === current ? 'on' : index < current ? 'passed' : undefined} aria-current={index === current ? 'step' : undefined}>
+            <span className="num">{index < current ? '✓' : index + 1}</span>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ol>
+
+      <section className="panel">
+        {step === 'email' && (
+          <form onSubmit={sendOtp} className="form">
+            <label className="field">
+              メールアドレス
+              <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="example@gmail.com" />
+            </label>
+            <button type="submit" className="btn" disabled={busy}><MailIcon />{busy ? '送信中…' : '認証コードを送信'}</button>
+          </form>
+        )}
+        {step === 'otp' && (
+          <form onSubmit={verifyOtp} className="form">
+            <p className="hint"><strong>{email}</strong> に届いた6桁の認証コードを入力してください。</p>
+            <label className="field">
+              認証コード
+              <input className="otp-input" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="123456" />
+            </label>
+            <button type="submit" className="btn" disabled={busy}>{busy ? '確認中…' : '確認して登録'}</button>
+          </form>
+        )}
+        {step === 'done' && (
+          <div className="done-box" role="status">
+            <div className="check"><CheckIcon /></div>
+            <p className="msg-ok">{status}</p>
+          </div>
+        )}
+        {step !== 'done' && status && <p role="alert" className="msg-error" style={{ marginTop: 14 }}>{status}</p>}
+      </section>
+    </div>
   );
 }

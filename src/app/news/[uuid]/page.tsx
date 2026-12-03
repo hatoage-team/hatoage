@@ -27,15 +27,20 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ uui
   if (!article) notFound();
 
   return (
-    <main className="news-main">
-      <Link href="/news" className="news-back">← ニュース一覧へ戻る</Link>
-      <article className="news-post news-post-detail">
-        <header className="news-post-header">
-          <time dateTime={article.date} className="news-date">{article.date}</time>
-          <h1>{article.title}</h1>
-          <p className="news-uuid">記事ID: {article.uuid ?? article.id}</p>
-        </header>
-        <p className="news-body">{article.body}</p>
+    <main className="container page">
+      <nav className="crumbs" aria-label="パンくず">
+        <Link href="/">ホーム</Link><span>/</span>
+        <Link href="/news">ニュース</Link><span>/</span>
+        <span aria-current="page">記事</span>
+      </nav>
+      <article className="article">
+        <time dateTime={article.date} className="news-date">{article.date}</time>
+        <h1>{article.title}</h1>
+        <p className="article-body">{article.body}</p>
+        <p className="article-meta">記事ID: {article.uuid ?? article.id}</p>
+        <div className="btn-row" style={{ marginTop: 28 }}>
+          <Link href="/news" className="btn btn-ghost">← ニュース一覧へ戻る</Link>
+        </div>
       </article>
     </main>
   );

@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function MailPage() {
-  return <main><MailRegistration /></main>;
+  return <main className="container page"><MailRegistration /></main>;
 }

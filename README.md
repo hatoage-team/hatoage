@@ -45,6 +45,4 @@ CRON_SECRET=...
 
 ## 注意
 
-旧 Express/EJS 実装は Next.js の実行経路から切り離している。`express/` と `mailer.js` は旧実装・移行資料として残しているため、Next.js のビルドには不要。
-
 メール送信と OTP 認証は Next.js Route Handler に移行済み。毎日10時の配信は `/api/cron/mail` に `Authorization: Bearer $CRON_SECRET` を付けて外部スケジューラから呼ぶ。Render の常駐プロセスに依存する `node-cron` は使わない。

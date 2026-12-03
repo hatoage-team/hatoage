@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: '美味しいはとあげを販売する架空のコンビニ',
     start_url: '/',
     display: 'minimal-ui',
-    background_color: '#fff8f0',
-    theme_color: '#007acc',
+    background_color: '#f7fbff',
+    theme_color: '#4da6f5',
     orientation: 'portrait',
     icons: [
       { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' },

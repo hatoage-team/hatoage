@@ -65,17 +65,20 @@ export default function AdminProductList({ products }: Props) {
   };
 
   return (
-    <section>
+    <section className="panel">
       <h2>登録済み商品</h2>
-      {status && <p role="status">{status}</p>}
-      {rows.length === 0 ? <p>商品がありません。</p> : rows.map((product) => (
-        <div key={product.slug} className="admin-product-row">
-          <input aria-label={`${product.slug} 商品名`} value={product.name} onChange={(e) => updateField(product.slug, 'name', e.target.value)} />
-          <input aria-label={`${product.slug} 量`} value={product.amount} onChange={(e) => updateField(product.slug, 'amount', e.target.value)} />
-          <input aria-label={`${product.slug} 価格`} type="number" min="0" value={product.price} onChange={(e) => updateField(product.slug, 'price', e.target.value)} />
-          <input aria-label={`${product.slug} 画像`} value={product.image} onChange={(e) => updateField(product.slug, 'image', e.target.value)} />
-          <button type="button" className="btn" disabled={busySlug !== null} onClick={() => updateProduct(product.slug)}>更新</button>
-          <button type="button" className="btn" disabled={busySlug !== null} onClick={() => removeProduct(product.slug)}>削除</button>
+      {status && <p role="status" className={status.includes('失敗') || status.includes('入力') ? 'msg-error' : 'msg-ok'} style={{ marginBottom: 14 }}>{status}</p>}
+      {rows.length === 0 ? <p className="empty">商品がありません。</p> : rows.map((product) => (
+        <div key={product.slug} className="admin-row">
+          <span className="admin-slug">{product.slug}</span>
+          <label className="field">商品名<input value={product.name} onChange={(e) => updateField(product.slug, 'name', e.target.value)} /></label>
+          <label className="field">量<input value={product.amount} onChange={(e) => updateField(product.slug, 'amount', e.target.value)} /></label>
+          <label className="field">価格<input type="number" min="0" value={product.price} onChange={(e) => updateField(product.slug, 'price', e.target.value)} /></label>
+          <label className="field">画像<input value={product.image} onChange={(e) => updateField(product.slug, 'image', e.target.value)} /></label>
+          <div className="btn-row">
+            <button type="button" className="btn btn-sm" disabled={busySlug !== null} onClick={() => updateProduct(product.slug)}>更新</button>
+            <button type="button" className="btn btn-sm btn-danger" disabled={busySlug !== null} onClick={() => removeProduct(product.slug)}>削除</button>
+          </div>
         </div>
       ))}
     </section>

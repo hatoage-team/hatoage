@@ -1,7 +1,7 @@
-import Link from 'next/link';
-import ProductImage from '@/components/ProductImage';
-import { fetchProducts, getProductImageSrc } from '@/lib/api';
 import FadeIn from '@/components/FadeIn';
+import PageHead from '@/components/PageHead';
+import ProductCard from '@/components/ProductCard';
+import { fetchProducts } from '@/lib/api';
 
 export const revalidate = 60;
 
@@ -14,29 +14,15 @@ export default async function ProductsPage() {
   const products = await fetchProducts();
 
   return (
-    <main>
-      <FadeIn><h1>商品一覧</h1></FadeIn>
+    <main className="container page">
+      <PageHead eyebrow="PRODUCTS" title="商品一覧" lead={products.length ? `全${products.length}商品。気になる商品をタップして詳細を見てみましょう。` : undefined} />
 
       {products.length === 0 ? (
-        <FadeIn><p>現在、商品はありません。</p></FadeIn>
+        <p className="empty">現在、商品はありません。</p>
       ) : (
-        <div className="product-list">
+        <div className="product-grid">
           {products.map((product) => (
-            <FadeIn key={product.slug}>
-              <article className="product">
-                <ProductImage
-                  className="product-image"
-                  src={getProductImageSrc(product.image)}
-                  alt={product.name}
-                  width={360}
-                  height={180}
-                  sizes="(max-width: 600px) 45vw, 180px"
-                />
-                <h2>{product.name} ({product.amount})</h2>
-                <p>希望小売価格: {product.price}円</p>
-                <Link href={`/products/${encodeURIComponent(product.slug)}`} className="btn">詳細を見る</Link>
-              </article>
-            </FadeIn>
+            <FadeIn key={product.slug}><ProductCard product={product} /></FadeIn>
           ))}
         </div>
       )}
